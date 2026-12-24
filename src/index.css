@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Archival Paper light variant (subtle warm stone tint without violating contrast) */
+html.theme-paper body {
+  background-color: #f4f1ea;
+  color: #1c1917;
+}
+
+html.theme-paper .surface-card {
+  background-color: #fdfcf9;
+  border-color: #e4dfd5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim scrollbar for dense forensic tables and hex panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Leaflet map z-index containment (keeps sticky TopBar above map controls) and dark theme popups */
+.lenstrace-leaflet-map .leaflet-pane,
+.lenstrace-leaflet-map .leaflet-top,
+.lenstrace-leaflet-map .leaflet-bottom {
+  z-index: 10;
+}
+
+.lenstrace-leaflet-map .leaflet-popup-pane {
+  z-index: 20;
+}
+
+.lenstrace-leaflet-map .leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.22);
+}
+
+html.dark .lenstrace-leaflet-map .leaflet-popup-content-wrapper,
+html.dark .lenstrace-leaflet-map .leaflet-popup-tip {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+html.dark .lenstrace-leaflet-map .leaflet-control-zoom a,
+html.dark .lenstrace-leaflet-map .leaflet-control-attribution {
+  background-color: rgba(15, 23, 42, 0.92);
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+html.dark .lenstrace-leaflet-map .leaflet-control-zoom a:hover {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+/* Dark tactical tile filter applied strictly to the base tile pane (markers & heatmap stay true-color) */
+.lenstrace-leaflet-map.map-dark-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(85%);
+}
+
+/* Pulsing radar sweep animations for active forensic workspace headers */
+@keyframes lenstrace-radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lenstrace-radar-pulse {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.78;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes lenstrace-radar-blip {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes lenstrace-header-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(350%);
+    opacity: 0;
+  }
+}
+
+.lenstrace-radar-rotor {
+  background: conic-gradient(
+    from 0deg,
+    rgba(2, 132, 199, 0) 0deg,
+    rgba(2, 132, 199, 0.04) 245deg,
+    rgba(14, 165, 233, 0.36) 335deg,
+    rgba(56, 189, 248, 0.92) 360deg
+  );
+  animation: lenstrace-radar-spin var(--radar-duration, 3.2s) linear infinite;
+}
+
+.lenstrace-radar-ring-pulse {
+  animation: lenstrace-radar-pulse var(--radar-pulse-duration, 2.6s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lenstrace-radar-ring-pulse-delayed {
+  animation: lenstrace-radar-pulse var(--radar-pulse-duration, 2.6s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: 1.3s;
+}
+
+.lenstrace-radar-blip {
+  animation: lenstrace-radar-blip var(--radar-duration, 3.2s) ease-in-out infinite;
+}
+
+@keyframes lenstrace-radar-wash {
+  0% {
+    transform: translateX(-120%) skewX(-16deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(360%) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+.lenstrace-header-radar-beam {
+  animation: lenstrace-header-sweep var(--header-sweep-duration, 3.8s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.lenstrace-header-radar-wash {
+  animation: lenstrace-radar-wash var(--header-sweep-duration, 3.8s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Tactical scanline animation over forensic image inspection canvases */
+@keyframes lenstrace-tactical-scanline {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+@keyframes lenstrace-tactical-grid-pulse {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+.lenstrace-tactical-scanline-beam {
+  animation: lenstrace-tactical-scanline 2.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+.lenstrace-tactical-scan-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: lenstrace-tactical-grid-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lenstrace-radar-rotor,
+  .lenstrace-radar-ring-pulse,
+  .lenstrace-radar-ring-pulse-delayed,
+  .lenstrace-radar-blip,
+  .lenstrace-header-radar-beam,
+  .lenstrace-header-radar-wash,
+  .lenstrace-tactical-scanline-beam,
+  .lenstrace-tactical-scan-grid {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "LensTrace",
+  "description": "OSINT image investigation workbench for binary EXIF/XMP/IPTC metadata forensics, error level analysis, cryptographic and perceptual hashing, and multi-engine reverse image, search dork, map, and social media pivots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
