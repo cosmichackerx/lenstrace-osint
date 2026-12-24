@@ -10,12 +10,12 @@ import {
   extractGroundingSources,
   normalizeAiAnalysisResult,
   normalizeDeepOsintResult,
-} from './src/utils/aiOsint';
-import { normalizeSpecializedOcrResult } from './src/utils/specializedOcr';
-import { normalizeAutopilotHandoffResult } from './src/utils/autopilotHandoff';
-import { normalizeDeepAiDetectorResult } from './src/utils/aiImageDetector';
-import { normalizeDeepCodeScanResult } from './src/utils/codeScanner';
-import { normalizeFaceObjectIntelResult } from './src/utils/plateAndIntel';
+} from './src/utils/aiOsint.ts';
+import { normalizeSpecializedOcrResult } from './src/utils/specializedOcr.ts';
+import { normalizeAutopilotHandoffResult } from './src/utils/autopilotHandoff.ts';
+import { normalizeDeepAiDetectorResult } from './src/utils/aiImageDetector.ts';
+import { normalizeDeepCodeScanResult } from './src/utils/codeScanner.ts';
+import { normalizeFaceObjectIntelResult } from './src/utils/plateAndIntel.ts';
 import {
   callGroqFallback,
   callGroqFallbackStream,
@@ -25,7 +25,7 @@ import {
   type AiProviderUsed,
   type ChatHistoryTurn,
   type InlineImageInput,
-} from './src/utils/aiProvider';
+} from './src/utils/aiProvider.ts';
 import {
   pushRingBuffer,
   type ClientToServerWsMessage,
@@ -33,7 +33,7 @@ import {
   type ServerLogEntry,
   type ServerLogLevel,
   type ServerToClientWsMessage,
-} from './src/utils/wsTelemetry';
+} from './src/utils/wsTelemetry.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
